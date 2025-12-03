@@ -1,6 +1,7 @@
-from collections import deque, defaultdict
-import heapq, random
+from collections import deque
 from Grafos import Grafo
+import heapq
+import random
 
 def verticesNoGrafo(grafo):
     return len(grafo.vertices)  #retorna todos os vertices vizinhos
@@ -52,7 +53,7 @@ def menorGrauGrafo(grafo):
     return (verticeMenorGrau, menor)
 
 def bfsGrafo(grafo, inicio):
-    visitados = [] #armazena os vertices já visitados, começa vazio
+    visitados = set() #armazena os vertices já visitados, começa vazio
     fila = deque([inicio]) #fila para os vertices, começa com o vertice inicial
     distancias = {inicio: 0} #armazena a distancia dos outros vertices do vertice inicial
 
@@ -64,7 +65,7 @@ def bfsGrafo(grafo, inicio):
         vertice = fila.popleft() # Inicialmente, ninguém tem predecessor
 
         if vertice not in visitados:
-            visitados.append(vertice) #marca o vertice como visitado
+            visitados.add(vertice) #marca o vertice como visitado
 
             for vizinho, _ in grafo.vertices[vertice]:
                 if vizinho not in visitados and vizinho not in fila:
@@ -100,6 +101,7 @@ def dfsGrafo(grafo, verticeInicial):
         fim[vertice] = tempo #registra o tempo de término
 
     dfsVisita(verticeInicial)
+
     return ordem, inicio, fim  #retorna: predecessores, tempos de entrada e tempos de saída
 
 def bellmanfordGrafo(grafo, inicio):

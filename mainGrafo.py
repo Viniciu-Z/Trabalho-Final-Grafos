@@ -67,9 +67,9 @@ def coloracao(grafo):
     print(f"cores: {cores}\n"
           f"total de cores: {total}\n")
 
-#dados(grafo)
-#buscaEmLargura(grafo)
-#buscaEmProfundidade(grafo)
-#bellmanford(grafo)
-#dijkstra(grafo)
+dados(grafo)
+buscaEmLargura(grafo)
+buscaEmProfundidade(grafo)
+bellmanford(grafo)
+dijkstra(grafo)
 coloracao(grafo)

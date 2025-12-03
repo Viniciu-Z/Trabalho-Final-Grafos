@@ -17,7 +17,7 @@ grauMinimo = menorGrauDigrafo(digrafo)
 
 def caminho10Arestas(digrafo):
     for vertice in digrafo.vertices:
-        distancia, ordem, caminho = bfsDigrafo(digrafo, vertice)
+        _, _, caminho = bfsDigrafo(digrafo, vertice)
         if len(caminho) >= 11:
             return caminho[:11]
     return None
@@ -76,5 +76,5 @@ print(f"d) ciclo com ≥ 5 arestas: {ciclo5}")
 vertice_dist, distancia = verticeMaisDistante(digrafo, origem=129)
 print(f"e) vertice mais distante de 129: {vertice_dist} com distancia {distancia}")
 
-num_cores = coloracaoDigrafo(digrafo)
+_, num_cores = coloracaoDigrafo(digrafo)
 print(f"f) quantidade de cores na coloração propria: {num_cores}")

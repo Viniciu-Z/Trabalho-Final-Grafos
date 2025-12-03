@@ -71,5 +71,5 @@ def coloracao(digrafo):
 #buscaEmLargura(digrafo)
 #buscaEmProfundidade(digrafo)
 #bellmanford(digrafo)
-#dijkstra(digrafo)
+dijkstra(digrafo)
 #coloracao(digrafo)
